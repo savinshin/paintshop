@@ -1,167 +1,373 @@
-<section class="py-8 md:py-10" aria-labelledby="catalog-title">
-  <div class="container">
-    <h1 id="catalog-title" class="text-2xl font-semibold">{{ title }}</h1>
-    @if (mode === 'auto-parts') {
-      <p class="opacity-80">Запчасти для легковых и грузовых российских авто.</p>
-    }
-    <p class="opacity-80">Наличие/цены уточняйте.</p>
 
-    <div class="mt-4 flex flex-wrap items-center gap-2">
-      @if (mode !== 'all') {
-        <label class="form-control">
-          <span class="label-text">Категория</span>
-          <select #categorySelect class="select select-bordered" [value]="selectedCategory() ?? ''"
-            (change)="onCategoryChange(categorySelect.value)">
-            @if (error() === 'invalid-category') {
-              <option [value]="selectedCategory() ?? ''" selected disabled>Категория не найдена</option>
-            }
-            <option value="" [selected]="selectedCategory() === null || selectedCategory() === sectionSlug">Все категории</option>
-            @for (category of categoryOptions(); track category.id) {
-              <option [value]="category.slug" [selected]="selectedCategory() === category.slug">{{ category.label }}</option>
-            }
-          </select>
-        </label>
+@if (mode !== 'all') {
+
+<section class="w-full overflow-hidden bg-white font-['Inter',sans-serif] text-[#191919]">
+
+  <!-- Back to homepage -->
+  <div class="mx-auto max-w-6xl px-5 pt-5 sm:px-8 md:hidden">
+    <a routerLink="/"
+       class="group inline-flex min-h-11 items-center gap-3
+              text-sm font-medium text-[#555555]
+              transition-colors hover:text-[#191919]
+              focus-visible:outline-2 focus-visible:outline-offset-4">
+      <svg class="size-5 transition-transform group-hover:-translate-x-1"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      На главную
+    </a>
+  </div>
+
+  <!-- INTRO -->
+  <header class="mx-auto max-w-6xl px-5 pt-12 pb-14
+                 sm:px-8 md:pt-24 md:pb-20">
+
+    <h1 class="mx-auto max-w-5xl text-center
+               text-[clamp(2.8rem,7vw,6.5rem)]
+               font-semibold leading-[1.02] tracking-[-0.075em]">
+      @if (mode === 'auto-parts') {
+        Автозапчасти
+        <span class="block text-[#A6A6A6]">для российских автомобилей</span>
+      } @else {
+        Материалы
+        <span class="block text-[#A6A6A6]">для кузовного ремонта</span>
       }
-      <label class="input input-bordered flex items-center gap-2 max-w-md">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M21 21l-4.35-4.35M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
-        </svg>
-        <input
-          #queryInput
-          type="search"
-          name="q"
-          placeholder="Поиск по названию, бренду или артикулу"
-          [value]="q()"
-          (input)="onQueryInput(queryInput.value)"
-          aria-label="Поиск по каталогу"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-        />
-      </label>
+    </h1>
 
-      @if (isAdmin()) {
-        <a class="btn btn-primary ml-auto" routerLink="/catalog/new">
-          + Новый товар
-        </a>
-        @if (mode !== 'all') {
-          <a class="btn btn-ghost" routerLink="/catalog/all">Все товары</a>
+<!-- EDITORIAL DESCRIPTION -->
+<div class="mt-14 ml-[30%] w-[70%] translate-x-5
+            md:mt-20 md:ml-[50%] md:w-[50%]
+            md:translate-x-0">
+
+  <p class="max-w-[520px]
+            text-left text-[15px] sm:text-lg md:text-[1.7rem]
+            font-medium leading-[1.35]
+            tracking-[-0.04em] text-[#191919]">
+
+    <span class="mr-4 inline-block size-2.5
+                 rounded-full bg-[#FF571C]
+                 align-middle
+                 sm:mr-5 sm:size-3
+                 lg:mr-6 lg:size-4"
+          aria-hidden="true">
+    </span>
+
+    Основные направления нашего ассортимента.
+    <span class="text-[#A6A6A6]">
+      Наличие конкретных товаров уточняйте
+      непосредственно в магазине.
+    </span>
+
+  </p>
+
+</div>
+  </header>
+
+  <!-- CATEGORIES -->
+  <section class="mx-auto max-w-6xl px-5 pb-20 sm:px-8 md:pb-24"
+           aria-label="Ассортимент">
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-5">
+      @if (mode === 'auto-parts') {
+        @for (category of [
+          { number: '01', title: 'Фильтры масляные', image: '', dark: true },
+          { number: '02', title: 'Тормозные жидкости', image: '', dark: false },
+          { number: '03', title: 'Щётки стеклоочистителя (дворники)', image: '', dark: false },
+          { number: '04', title: 'Моторные масла', image: '', dark: true },
+          { number: '05', title: 'Антифризы', image: '', dark: false },
+          { number: '06', title: 'Свечи автомобильные', image: '', dark: false },
+          { number: '07', title: 'Тормозные диски', image: '', dark: true },
+          { number: '08', title: 'Стеклоомыватели', image: '', dark: false },
+          { number: '09', title: 'Автолампы', image: '', dark: true },
+          { number: '10', title: 'Тормозные колодки дисковые', image: '', dark: false }
+        ]; track category.number) {
+          <article class="relative flex min-h-36 min-w-0 flex-col
+                          justify-between overflow-hidden rounded-[20px]
+                          p-4 sm:min-h-44 sm:p-5"
+                   [class.bg-[#191919]]="category.dark"
+                   [class.bg-[#E7E7E7]]="!category.dark"
+                   [class.text-white]="category.dark"
+                   [class.text-[#191919]]="!category.dark"
+                   [class.translate-y-10]="$index % 2 === 1"
+                   [class.md:translate-y-0]="true">
+
+            <!-- Image -->
+            @if (category.image) {
+              <img [src]="'/img/auto-parts/' + category.image"
+                   alt="" loading="lazy"
+                   class="absolute inset-0 h-full w-full object-cover" />
+              @if (category.dark) {
+                <div class="absolute inset-0 bg-gradient-to-b
+                            from-black/40 via-black/20 to-black/85"></div>
+              } @else {
+                <div class="absolute inset-0 bg-gradient-to-b
+                            from-white/40 via-white/20 to-white/90"></div>
+              }
+            }
+
+            <!-- Number -->
+            <span class="relative z-10 text-[11px] font-medium opacity-80">
+              {{ category.number }}
+            </span>
+
+            <!-- Category name -->
+            <div class="relative z-10">
+              <div class="mb-3 size-1.5 rounded-full bg-[#FF571C]"
+                   aria-hidden="true"></div>
+              <h2 class="wrap-break-word text-[13px] font-medium
+                         leading-[1.3] tracking-[-0.025em]
+                         sm:text-base xl:text-sm">
+                {{ category.title }}
+              </h2>
+            </div>
+          </article>
+        }
+      } @else {
+        @for (category of [
+          { number: '01', title: 'Абразивные материалы', image: '1.webp', dark: true },
+          { number: '02', title: 'Автоэмали', image: '', dark: false },
+          { number: '03', title: 'Герметики и клеи', image: '2.webp', dark: true },
+          { number: '04', title: 'Грунты', image: '', dark: true },
+          { number: '05', title: 'Лаки', image: '', dark: false }
+        ]; track category.number) {
+          <article class="relative flex min-h-36 min-w-0 flex-col
+                          justify-between overflow-hidden rounded-[20px]
+                          p-4 sm:min-h-44 sm:p-5"
+                   [class.bg-[#191919]]="category.dark"
+                   [class.bg-[#E7E7E7]]="!category.dark"
+                   [class.text-white]="category.dark"
+                   [class.text-[#191919]]="!category.dark"
+                   [class.translate-y-10]="$index % 2 === 1"
+                   [class.md:translate-y-0]="true">
+
+            <!-- Image -->
+            @if (category.image) {
+              <img [src]="'/img/materials/' + category.image"
+                   alt="" loading="lazy"
+                   class="absolute inset-0 h-full w-full object-cover" />
+              @if (category.dark) {
+                <div class="absolute inset-0 bg-gradient-to-b
+                            from-black/40 via-black/20 to-black/85"></div>
+              } @else {
+                <div class="absolute inset-0 bg-gradient-to-b
+                            from-white/40 via-white/20 to-white/90"></div>
+              }
+            }
+
+            <!-- Number -->
+            <span class="relative z-10 text-[11px] font-medium opacity-80">
+              {{ category.number }}
+            </span>
+
+            <!-- Category name -->
+            <div class="relative z-10">
+              <div class="mb-3 size-1.5 rounded-full bg-[#FF571C]"
+                   aria-hidden="true"></div>
+              <h2 class="wrap-break-word text-[13px] font-medium
+                         leading-[1.3] tracking-[-0.025em]
+                         sm:text-base xl:text-sm">
+                {{ category.title }}
+              </h2>
+            </div>
+          </article>
         }
       }
     </div>
+  </section>
 
-    @if (brands.length > 0) {
-      <section class="mt-6" aria-labelledby="brands-title">
-        <h2 id="brands-title" class="text-xl font-semibold">Популярные бренды</h2>
-        <ul class="mt-2 flex flex-wrap gap-2">
-          @for (brand of brands; track brand) {
-            <li>{{ brand }}</li>
-          }
-        </ul>
-      </section>
-    }
+  <!-- PHOTO AND DESCRIPTION -->
+  <div class="border-y border-[#E5E5E5] bg-[#F5F5F5]">
 
-    @if (loading()) {
-      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        @for (_ of [1,2,3]; track $index) {
-          <div class="card card-bordered">
-            <div class="card-body">
-              <div class="skeleton h-40 w-full"></div>
-              <div class="skeleton h-4 w-1/2 mt-3"></div>
-              <div class="skeleton h-4 w-1/3 mt-2"></div>
-              <div class="skeleton h-8 w-24 mt-4"></div>
-            </div>
-          </div>
+    <div class="mx-auto grid max-w-6xl gap-10
+                px-5 py-16 sm:px-8
+                md:grid-cols-2 md:items-center md:py-24">
+
+      <div>
+        <p class="mb-7 text-xs font-medium uppercase tracking-widest
+                  text-[#777777]">
+          01 / НАШ МАГАЗИН
+        </p>
+
+        <h2 class="text-3xl font-semibold leading-[1.12]
+                   tracking-[-0.06em]
+                   sm:text-4xl lg:text-5xl">
+          Поможем
+          <span class="text-[#A6A6A6]">
+            с выбором.
+          </span>
+        </h2>
+
+        @if (mode === 'auto-parts') {
+          <p class="mt-8 max-w-lg text-sm leading-[1.9]
+                    text-[#666666] sm:text-base">
+            Для подбора запчастей полезно знать марку,
+            модель, год выпуска и модификацию автомобиля.
+            Если у вас есть артикул нужной детали,
+            сообщите его при обращении.
+          </p>
+
+          <p class="mt-5 max-w-lg text-sm leading-[1.9]
+                    text-[#666666] sm:text-base">
+            Если нужной запчасти нет в наличии,
+            уточним возможность поставки.
+            Стоимость и сроки согласовываются отдельно.
+          </p>
+        } @else {
+          <p class="mt-8 max-w-lg text-sm leading-[1.9]
+                    text-[#666666] sm:text-base">
+            Для разных этапов кузовного ремонта
+            требуются подходящие материалы:
+            от подготовки поверхности до финишной окраски.
+          </p>
+
+          <p class="mt-5 max-w-lg text-sm leading-[1.9]
+                    text-[#666666] sm:text-base">
+            При выборе важно учитывать назначение
+            материала и рекомендации производителя.
+            Уточняйте ассортимент и характеристики
+            интересующей продукции.
+          </p>
         }
       </div>
-    } @else if (error()) {
-      <div class="alert mt-6" aria-live="polite">
-        @switch (error()) {
-          @case ('category-error') { <span>Не удалось загрузить категории. Попробуйте ещё раз.</span> }
-          @case ('missing-root') { <span>Раздел каталога временно недоступен.</span> }
-          @case ('invalid-category') { <span>Категория не найдена в этом разделе. Выберите другую категорию.</span> }
-          @case ('unauthorized') { <span>Недостаточно прав. Войдите как администратор.</span> }
-          @default { <span>Не удалось загрузить товары. Попробуйте ещё раз.</span> }
-        }
-      </div>
-    } @else {
-      <div class="mt-6" aria-live="polite">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          @for (p of items(); track p.id) {
-            <article class="card card-bordered hover:shadow">
-              <figure class="p-4">
-                <div class="w-full h-40 rounded-box overflow-hidden border border-base-200 bg-base-200">
-                  @if (p.imageUrl) {
-                    <img
-                      [ngSrc]="p.imageUrl"
-                      [attr.alt]="p.name || 'Товар'"
-                      width="640"
-                      height="360"
-                      loading="lazy"
-                      decoding="async"
-                      class="w-full h-full object-cover"
-                    />
-                  }
-                </div>
-              </figure>
 
-              <div class="card-body pt-0">
-                <h3 class="card-title text-base">{{ p.name || 'Без названия' }}</h3>
+      <!-- Photo placeholder: replace with the photo for the current mode.
+           <img src="..." alt="..." loading="lazy"
+                class="aspect-[4/3] w-full rounded-[24px] object-cover" />
+      -->
+      <div class="flex aspect-[4/3] w-full items-center
+                  justify-center rounded-[24px] border
+                  border-dashed border-[#BDBDBD]
+                  bg-[#EEEEEE] md:justify-self-end">
 
-                <p class="opacity-80 text-sm">
-                  {{ p.brand }}
-                  @if (p.sku) { <span>• {{ p.sku }}</span> }
-                </p>
-
-                <div class="mt-2 flex items-center gap-2 text-sm">
-                  @if (p.finish) { <span class="badge badge-ghost">{{ p.finish }}</span> }
-                  @if (p.packageMl != null) { <span class="badge badge-ghost">{{ p.packageMl }} мл</span> }
-                  @if (p.hex != null && p.hex !== '') {
-                    <span
-                      class="w-4 h-4 rounded-sm border"
-                      [style.background]="p.hex"
-                      aria-label="цвет"
-                    ></span>
-                  }
-                </div>
-
-                <div class="card-actions justify-between items-center mt-3">
-                  <div class="text-sm font-medium">
-                    @if (p.price != null) {
-                      {{ p.price }} {{ p.currency || 'BYN' }}
-                    } @else {
-                      Цена по запросу
-                    }
-                  </div>
-
-                  <div class="flex gap-2">
-                    <a class="btn btn-sm btn-primary" href="https://wa.me/375290000000" rel="noopener">
-                      Заказать
-                    </a>
-
-                    @if (isAdmin()) {
-                      <a class="btn btn-sm btn-ghost" [routerLink]="['/catalog', p.id, 'edit']">
-                        Редактировать
-                      </a>
-                    }
-                  </div>
-                </div>
-              </div>
-            </article>
-          }
+        <div class="px-6 text-center">
+          <svg class="mx-auto size-10 text-[#888888]"
+               viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5"
+               aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-5-5L5 21"/>
+          </svg>
+          <p class="mt-4 text-xs text-[#777777]">
+            Место для фотографии
+          </p>
         </div>
 
-        @if (items().length === 0) {
-          <div class="alert mt-6">
-            @if (q() || selectedCategory()) {
-              <span>Ничего не найдено. Попробуйте изменить запрос или категорию.</span>
-            } @else {
-              <span>Товаров пока нет.</span>
-            }
-          </div>
-        }
       </div>
-    }
+    </div>
   </div>
+
+  <!-- BRANDS -->
+  <div class="mx-auto max-w-6xl px-5 py-16
+              sm:px-8 md:py-24">
+
+    <p class="mb-7 text-xs font-medium uppercase tracking-widest
+              text-[#777777]">
+      02 / Бренды
+    </p>
+
+    <h2 class="text-3xl font-semibold leading-[1.12]
+               tracking-[-0.06em]
+               sm:text-4xl lg:text-5xl">
+      Бренды
+      <span class="text-[#A6A6A6]">
+        и производители.
+      </span>
+    </h2>
+
+    <!-- Replace placeholders with confirmed brand logos.
+         <img src="..." alt="..." loading="lazy"
+              class="max-h-12 w-full object-contain sm:max-h-14" />
+    -->
+    <div class="mt-12 grid grid-cols-2 gap-3
+                sm:grid-cols-3 lg:grid-cols-6">
+
+      @for (slot of [1,2,3,4,5,6]; track slot) {
+        <div class="flex h-24 items-center justify-center
+                    rounded-xl border border-dashed border-[#D5D5D5]
+                    bg-white p-4">
+
+          <span class="text-[10px] text-[#999999]">
+            Логотип {{ slot }}
+          </span>
+
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="bg-[#191919] text-white">
+
+    <div class="mx-auto max-w-6xl px-5 py-16
+                sm:px-8 md:py-24">
+
+      <p class="mb-8 text-xs font-medium uppercase tracking-widest
+                text-[#777777]">
+        КУЗОВ / КАТАЛОГ
+      </p>
+
+      @if (mode === 'auto-parts') {
+
+        <h2 class="max-w-5xl
+                   text-[clamp(2rem,5.5vw,5rem)]
+                   font-semibold leading-[1.12]
+                   tracking-[-0.065em]">
+          Ищете
+          <span class="text-[#A6A6A6]">
+            нужную деталь?
+          </span>
+        </h2>
+
+        <p class="mt-8 max-w-xl text-sm leading-[1.9]
+                  text-white/60 sm:text-base">
+          Свяжитесь с магазином «КУЗОВ».
+          Уточним наличие и возможность заказа
+          интересующей запчасти.
+        </p>
+
+        <p class="mt-5 max-w-xl text-sm leading-[1.9]
+                text-white/60 sm:text-base">
+        Запчасти и расходные материалы для легковых
+        и грузовых российских автомобилей.
+        Поможем уточнить наличие интересующей детали
+        и возможность её заказа.
+      </p>
+
+      } @else {
+
+        <h2 class="max-w-5xl
+                   text-[clamp(2rem,5.5vw,5rem)]
+                   font-semibold leading-[1.12]
+                   tracking-[-0.065em]">
+          Подберите
+          <span class="text-[#A6A6A6]">
+            нужные материалы.
+          </span>
+        </h2>
+
+        <p class="mt-8 max-w-xl text-sm leading-[1.9]
+                  text-white/60 sm:text-base">
+          Обращайтесь в магазин «КУЗОВ»,
+          чтобы уточнить ассортимент материалов
+          для кузовного ремонта и покраски.
+        </p>
+
+        <p class="mt-5 max-w-xl text-sm leading-[1.9]
+                text-white/60 sm:text-base">
+        Материалы для подготовки, восстановления
+        и окраски автомобильного кузова.
+        Ассортимент для профессионального ремонта
+        и самостоятельного обслуживания.
+      </p>
+
+      }
+    </div>
+  </div>
+
 </section>
+
+} @else {
+  <!-- Keep the existing administrative catalog markup here -->
+}
